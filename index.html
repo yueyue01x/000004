@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ECECEA">
+<meta name="description" content="五个人格天赋测试：隐藏天赋、七宗罪人格、性格底色、天赋赛道、潜意识人格。每个十五题，两分钟测完。">
+<title>人格天赋测试合集</title>
+<style>
+  :root {
+    --bg: #ECECEA; --paper: #FFFFFF; --ink: #1A1A1A; --ink-2: #55555A; --ink-3: #8C8C92;
+    --sans: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei", sans-serif;
+    --num: "Avenir Next", "Futura", "Helvetica Neue", "Arial", var(--sans);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; font-family: var(--sans); color: var(--ink); background: var(--bg); line-height: 1.75; -webkit-font-smoothing: antialiased; }
+  main { max-width: 1080px; margin: 0 auto; padding: 56px 20px 72px; }
+  header { display: grid; gap: 20px; align-items: end; }
+  h1 { margin: 0; font-size: clamp(44px, 12vw, 96px); font-weight: 900; line-height: 1; letter-spacing: -.02em; }
+  h1 small { display: block; margin-bottom: 12px; font-size: 21px; font-weight: 700; letter-spacing: .04em; color: var(--ink-2); }
+  .lead { margin: 0; padding-top: 16px; border-top: 4px solid var(--ink); max-width: 30em; font-size: 16px; color: var(--ink-2); }
+  .shapes { display: flex; gap: 10px; }
+  .shapes i { width: 40px; height: 40px; display: block; }
+  .shapes i:nth-child(1) { background: #E5484D; border-radius: 50%; }
+  .shapes i:nth-child(2) { background: #2F3BA2; }
+  .shapes i:nth-child(3) { background: #E8A317; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+  @media (min-width: 860px) { header { grid-template-columns: minmax(0, 1fr) auto; } }
+  .list { list-style: none; margin: 44px 0 0; padding: 0; display: grid; gap: 14px; grid-template-columns: 1fr; }
+  @media (min-width: 760px) { .list { grid-template-columns: repeat(2, 1fr); } }
+  .card {
+    display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 20px; align-items: center; height: 100%;
+    padding: 18px; background: var(--paper); border: 2px solid var(--ink); color: inherit; text-decoration: none;
+    transition: transform .15s, box-shadow .15s;
+  }
+  .card:hover { transform: translate(-3px, -3px); box-shadow: 6px 6px 0 var(--c); }
+  .card:focus-visible { outline: 3px solid var(--c); outline-offset: 3px; }
+  .art { position: relative; height: 124px; display: grid; place-items: center; }
+  .body h2 { margin: 0 0 4px; font-size: 19px; font-weight: 900; line-height: 1.4; }
+  .body p { margin: 0; font-size: 14px; color: var(--ink-2); line-height: 1.7; }
+  .meta { margin-top: 10px !important; font-size: 13px !important; font-weight: 800; color: var(--c) !important; }
+  footer { margin-top: 40px; font-size: 13px; color: var(--ink-3); }
+
+  /* 元素格 */
+  .a-el { position: relative; width: 100px; height: 100px; background: #E5484D; color: #fff; display: grid; place-items: center; }
+  .a-el b { font-family: var(--num); font-size: 46px; font-weight: 800; line-height: 1; margin-top: -6px; }
+  .a-el i { position: absolute; left: 7px; top: 3px; font-style: normal; font-family: var(--num); font-size: 15px; font-weight: 800; }
+  .a-el em { position: absolute; bottom: 6px; font-style: normal; font-size: 12px; font-weight: 900; }
+  /* 玫瑰窗 */
+  .a-rose { width: 112px; height: 112px; background: #131116; border-radius: 50%; }
+  /* 色卡 */
+  .a-chip { width: 84px; height: 112px; border: 2px solid var(--ink); background: #fff; }
+  .a-chip span { display: block; height: 70px; background: #002FA7; }
+  .a-chip b { display: block; padding: 4px 6px 0; font-size: 12px; font-weight: 900; line-height: 1.2; }
+  .a-chip small { display: block; padding: 0 6px; font-family: var(--num); font-size: 9px; font-weight: 700; color: var(--ink-2); }
+  /* 号码布 */
+  .a-bib { position: relative; width: 114px; height: 84px; background: #fff; border: 2px solid var(--ink); text-align: center; }
+  .a-bib span { display: block; height: 18px; background: #E0531F; }
+  .a-bib b { display: block; font-family: var(--num); font-size: 34px; font-weight: 800; line-height: 1.4; }
+  .a-bib::before, .a-bib::after { content: ""; position: absolute; top: 24px; width: 7px; height: 7px; border-radius: 50%; border: 2px solid #C9CDD3; }
+  .a-bib::before { left: 4px; } .a-bib::after { right: 4px; }
+  /* 冰山 */
+  .a-ice { position: relative; width: 112px; height: 112px; overflow: hidden; background: linear-gradient(#DCEEF6 0 34%, #2B7DB0 34%, #0A2A44); }
+  .a-ice::before { content: ""; position: absolute; left: 40px; top: 12px; width: 34px; height: 27px; background: #fff; clip-path: polygon(0 100%, 40% 0, 60% 30%, 75% 10%, 100% 100%); }
+  .a-ice::after { content: ""; position: absolute; left: 18px; top: 38px; width: 78px; height: 64px; background: rgba(226, 242, 250, .94); clip-path: polygon(14% 0, 88% 0, 99% 42%, 86% 84%, 56% 100%, 22% 90%, 1% 48%); }
+  @media (prefers-reduced-motion: reduce) { .card { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1><small>五个测试，五种看见自己的方式</small>人格天赋测试合集</h1>
+    </div>
+    <div class="shapes" aria-hidden="true"><i></i><i></i><i></i></div>
+    <p class="lead">每个测试十五道生活里的小选择，两分钟测完。结果是一张可以写上名字、生成海报的人格卡片。</p>
+  </header>
+
+  <ul class="list">
+    <li><a class="card" style="--c:#E5484D" href="01-hidden-talent.html">
+      <span class="art" aria-hidden="true"><span class="a-el"><i>3</i><b>In</b><em>洞察力</em></span></span>
+      <span class="body"><h2>你的隐藏天赋测试</h2>
+        <p>把天赋当成元素：共情、洞察、想象、行动……找到你在天赋周期表里的位置。</p>
+        <p class="meta">15 道题，12 种天赋元素</p></span></a></li>
+    <li><a class="card" style="--c:#C81D3A" href="02-seven-sins.html">
+      <span class="art" aria-hidden="true"><svg class="a-rose" viewBox="0 0 112 112"><circle cx="56" cy="56" r="54" fill="#131116"/><circle cx="56" cy="17" r="10" fill="#8E44AD"/><circle cx="86.5" cy="31.7" r="8" fill="#1E9E6A"/><circle cx="94" cy="64.7" r="11" fill="#D7263D"/><circle cx="73" cy="91.1" r="8" fill="#5B6C8F"/><circle cx="39" cy="91.1" r="9" fill="#E3A51B"/><circle cx="18" cy="64.7" r="8" fill="#E8692C"/><circle cx="25.5" cy="31.7" r="9" fill="#D9468F"/><circle cx="56" cy="56" r="18" fill="#C81D3A" stroke="#fff" stroke-width="2"/></svg></span>
+      <span class="body"><h2>七宗罪人格测试</h2>
+        <p>傲慢、嫉妒、暴怒、懒惰、贪婪、暴食、色欲：你是哪一宗？每一宗罪背后都有一种超能力。</p>
+        <p class="meta">15 道题，7 宗罪</p></span></a></li>
+    <li><a class="card" style="--c:#002FA7" href="03-color-base.html">
+      <span class="art" aria-hidden="true"><span class="a-chip"><span></span><b>克莱因蓝</b><small>#002FA7</small></span></span>
+      <span class="body"><h2>你的性格底色测试</h2>
+        <p>如果性格是一种颜色，你是哪一种？领一张专属色卡，附人格配色。</p>
+        <p class="meta">15 道题，12 种性格底色</p></span></a></li>
+    <li><a class="card" style="--c:#E0531F" href="04-talent-track.html">
+      <span class="art" aria-hidden="true"><span class="a-bib"><span></span><b>0174</b></span></span>
+      <span class="body"><h2>你的天赋适合什么赛道</h2>
+        <p>领一块天赋马拉松号码布：你的主赛道，以及匹配度前三的方向。</p>
+        <p class="meta">15 道题，12 条天赋赛道</p></span></a></li>
+    <li><a class="card" style="--c:#0E5A8A" href="05-subconscious.html">
+      <span class="art" aria-hidden="true"><span class="a-ice"></span></span>
+      <span class="body"><h2>你的潜意识人格</h2>
+        <p>别人看到的只是冰山一角。潜到水面下，找到驱动你的那个人格原型。</p>
+        <p class="meta">15 道题，12 种人格原型</p></span></a></li>
+  </ul>
+
+  <footer>每个测试的作答进度都会自动保存在你的浏览器里，可以随时回来接着答。所有测试仅供娱乐。</footer>
+</main>
+</body>
+</html>
